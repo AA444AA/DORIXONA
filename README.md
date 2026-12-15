@@ -56,8 +56,8 @@ A web-based clinic management system built with Django REST Framework and JavaSc
 ### 1. Clone the repository
 
 ```bash
-git clone 
-cd 
+git clone https://github.com/AA444AA/DORIXONA.git
+cd 'проектная 3\'
 ```
 
 ### 2. Create a virtual environment
