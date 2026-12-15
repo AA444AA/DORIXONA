@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поликлиника «Саломатӣ»</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Саломатӣ<small>поликлиника</small></div>
+    <nav id="menu">
+      <a data-view="home">Главная</a>
+      <a data-view="physicians">Врачи</a>
+      <a data-view="events">События</a>
+      <a data-view="sales">Акции</a>
+      <a data-view="gallery">Альбом</a>
+      <a data-view="account" data-need="user">Личный кабинет</a>
+      <a data-view="manage" data-need="staff">Администрация</a>
+      <a data-view="auth" data-need="guest">Вход / регистрация</a>
+    </nav>
+    <div class="who" id="who"></div>
+  </aside>
+
+  <main class="content">
+    <section class="view" id="view-home">
+      <div class="hero">
+        <h1>Поликлиника «Саломатӣ»</h1>
+        <p>Запись к врачу без очереди. Пн–Пт, с 8:00 до 15:00.</p>
+        <button class="btn" data-go="account">Записаться на приём</button>
+      </div>
+      <h2>Доска объявлений</h2>
+      <div id="board"></div>
+    </section>
+
+    <section class="view" id="view-physicians">
+      <h2>Врачи</h2>
+      <select id="speciality-filter">
+        <option value="">Все специальности</option>
+      </select>
+      <div class="grid" id="physicians"></div>
+    </section>
+
+    <section class="view" id="view-events">
+      <h2>События в поликлинике</h2>
+      <div class="grid" id="events"></div>
+    </section>
+
+    <section class="view" id="view-sales">
+      <h2>Акции</h2>
+      <div class="grid" id="sales"></div>
+    </section>
+
+    <section class="view" id="view-gallery">
+      <h2>Альбом</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="view" id="view-auth">
+      <div class="columns">
+        <form class="panel" id="login-form">
+          <h2>Вход</h2>
+          <label>Логин<input name="username" required></label>
+          <label>Пароль<input name="password" type="password" required></label>
+          <button class="btn">Войти</button>
+        </form>
+        <form class="panel" id="signup-form">
+          <h2>Регистрация</h2>
+          <label>Имя<input name="first_name" required></label>
+          <label>Фамилия<input name="last_name" required></label>
+          <label>Логин<input name="username" required></label>
+          <label>Email<input name="email" type="email"></label>
+          <label>Телефон<input name="phone"></label>
+          <label>Пароль<input name="password" type="password" minlength="8" required></label>
+          <button class="btn">Создать аккаунт</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-account">
+      <h2>Личный кабинет</h2>
+      <div class="columns">
+        <form class="panel" id="profile-form">
+          <h3>Мои данные</h3>
+          <label>Имя<input name="first_name"></label>
+          <label>Фамилия<input name="last_name"></label>
+          <label>Email<input name="email" type="email"></label>
+          <label>Телефон<input name="phone"></label>
+          <label>Дата рождения<input name="birthday" type="date"></label>
+          <label>Адрес<input name="address"></label>
+          <button class="btn btn-light">Сохранить</button>
+        </form>
+        <form class="panel" id="visit-form">
+          <h3>Новая запись</h3>
+          <label>Врач<select name="physician" id="visit-physician" required></select></label>
+          <label>День<input name="day" type="date" id="visit-day" required></label>
+          <label>Время</label>
+          <div class="hours" id="visit-hours"></div>
+          <label>Причина обращения<textarea name="complaint" rows="3" required></textarea></label>
+          <button class="btn">Записаться</button>
+        </form>
+      </div>
+      <div class="switch">
+        <button class="active" data-when="future">Предстоящие</button>
+        <button data-when="past">История посещений</button>
+      </div>
+      <div id="visits"></div>
+      <div class="more" id="visits-more"></div>
+    </section>
+
+    <section class="view" id="view-manage">
+      <h2>Администрация</h2>
+      <div class="switch" id="manage-tabs">
+        <button class="active" data-tab="patients">Пациенты</button>
+        <button data-tab="physicians">Врачи</button>
+        <button data-tab="visits">Все записи</button>
+        <button data-tab="reviews">Оценки</button>
+      </div>
+      <div id="manage"></div>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form method="dialog" class="dialog-close"><button>×</button></form>
+    <div id="dialog-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
